@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced React Component Libraries | Shadcn UI Ecosystem</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #64748b;
+            --accent: #8b5cf6;
+            --background: #f8fafc;
+            --foreground: #1e293b;
+            --muted: #94a3b8;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --radius: 0.75rem;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+
+        .dark {
+            --background: #0f172a;
+            --foreground: #f1f5f9;
+            --muted: #475569;
+            --card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.25), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            background-color: var(--card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .theme-toggle {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--foreground);
+            cursor: pointer;
+            font-size: 1.2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 6rem 0 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--muted);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .libraries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .library-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .library-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .library-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .library-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .library-icon {
+            background: var(--gradient);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .library-card:hover .library-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .library-card h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.5rem;
+        }
+
+        .library-card p {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .library-link {
+            margin-top: auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 5rem 0;
+        }
+
+        .feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            background: var(--gradient);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+            transition: var(--transition);
+        }
+
+        .feature:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature h3 {
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
+        }
+
+        .feature p {
+            color: var(--muted);
+        }
+
+        .code-snippet {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 3rem 0;
+            overflow-x: auto;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .code-snippet:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .code-snippet pre {
+            margin: 0;
+            font-family: 'Fira Code', monospace;
+            line-height: 1.5;
+        }
+
+        .code-snippet code {
+            color: var(--foreground);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .tab {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius);
+            color: var(--muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: var(--background);
+            color: var(--foreground);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        footer {
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 4rem 0 2rem;
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 4rem;
+            color: var(--muted);
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .libraries-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 120px;
+            background-color: var(--foreground);
+            color: var(--background);
+            text-align: center;
+            border-radius: var(--radius);
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.875rem;
+        }
+
+        .tooltip .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--foreground) transparent transparent transparent;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>Shadcn UI Ecosystem</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#">Home</a>
+                    <a href="#libraries">Libraries</a>
+                    <a href="#features">Features</a>
+                    <a href="#code">Examples</a>
+                    <a href="#footer">Resources</a>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Enhanced React Component Libraries</h1>
+            <p>Discover powerful component libraries built on top of Shadcn UI that will supercharge your React development workflow with beautiful, accessible, and customizable components.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#libraries" class="btn">
+                    <i class="fas fa-rocket"></i>
+                    Explore Libraries
+                </a>
+                <a href="#code" class="btn btn-outline">
+                    <i class="fas fa-code"></i>
+                    View Examples
+                </a>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="section-title">
+                <h2>Why Choose Shadcn-Based Libraries?</h2>
+                <p>These libraries extend Shadcn UI's foundation with enhanced functionality, better customization, and improved developer experience.</p>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Seamless Integration</h3>
+                    <p>Easy to integrate with your existing React projects and frameworks like Next.js.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Enhanced Customization</h3>
+                    <p>More customization options and theming capabilities than the base Shadcn UI.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Performance Optimized</h3>
+                    <p>Built with performance in mind, ensuring fast load times and smooth interactions.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="libraries">
+            <div class="section-title">
+                <h2>Featured Component Libraries</h2>
+                <p>Explore the top libraries that build upon Shadcn UI to provide enhanced functionality.</p>
+            </div>
+
+            <div class="libraries-grid">
+                <div class="library-card">
+                    <div class="library-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>Magic UI</h3>
+                    <p>A fully customizable component library built on top of Shadcn/UI. Offers beautiful, accessible, and production-ready components.</p>
+                    <div class="library-link">
+                        <a href="https://magicui.design" target="_blank" class="btn btn-outline">
+                            <i class="fas fa-external-link-alt"></i>
+                            Visit Website
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card">
+                    <div class="library-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Prism UI</h3>
+                    <p>A modern UI kit designed for building foundations with a focus on animations and unique design elements.</p>
+                    <div class="library-link">
+                        <a href="https://prismui.tech" target="_blank" class="btn btn-outline">
+                            <i class="fas fa-external-link-alt"></i>
+                            Visit Website
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card">
+                    <div class="library-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>Kibo UI</h3>
+                    <p>A comprehensive library of components for building complex applications with extensive customization options.</p>
+                    <div class="library-link">
+                        <a href="https://github.com/birobirobiro/awesome-shadcn-ui" target="_blank" class="btn btn-outline">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card">
+                    <div class="library-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Kokonut UI</h3>
+                    <p>Provides modern and customizable components specifically designed for Next.js applications.</p>
+                    <div class="library-link">
+                        <a href="https://github.com/birobirobiro/awesome-shadcn-ui" target="_blank" class="btn btn-outline">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card">
+                    <div class="library-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Launch UI</h3>
+                    <p>Offers landing page components built with React, Shadcn/UI, and Tailwind CSS for fast website development.</p>
+                    <div class="library-link">
+                        <a href="https://github.com/birobirobiro/awesome-shadcn-ui" target="_blank" class="btn btn-outline">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card">
+                    <div class="library-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Lingua Time</h3>
+                    <p>A smart datetime picker with natural language input for intuitive date and time selection.</p>
+                    <div class="library-link">
+                        <a href="https://github.com/birobirobiro/awesome-shadcn-ui" target="_blank" class="btn btn-outline">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card">
+                    <div class="library-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Linked Chart</h3>
+                    <p>A chart component linked with a data table for synchronized data visualization and analysis.</p>
+                    <div class="library-link">
+                        <a href="https://github.com/birobirobiro/awesome-shadcn-ui" target="_blank" class="btn btn-outline">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card">
+                    <div class="library-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Lukacho UI</h3>
+                    <p>Next-generation UI components for modern web applications with advanced interaction patterns.</p>
+                    <div class="library-link">
+                        <a href="https://github.com/birobirobiro/awesome-shadcn-ui" target="_blank" class="btn btn-outline">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card">
+                    <div class="library-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Manfromexistence UI</h3>
+                    <p>Components designed to build beautiful user interfaces with a focus on aesthetics and usability.</p>
+                    <div class="library-link">
+                        <a href="https://github.com/birobirobiro/awesome-shadcn-ui" target="_blank" class="btn btn-outline">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="code">
+            <div class="section-title">
+                <h2>Easy Implementation</h2>
+                <p>These enhanced libraries maintain Shadcn UI's simplicity while adding powerful features.</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="magic">Magic UI</button>
+                <button class="tab" data-tab="prism">Prism UI</button>
+                <button class="tab" data-tab="kibo">Kibo UI</button>
+            </div>
+
+            <div class="tab-content active" id="magic-tab">
+                <div class="code-snippet">
+                    <pre><code>// Example: Using Magic UI components
+import { AnimatedCard, GradientButton } from 'magic-ui'
+
+function App() {
+  return (
+    &lt;div className="app">
+      &lt;AnimatedCard animation="fadeIn">
+        &lt;h2>Welcome to Magic UI&lt;/h2>
+        &lt;p>Beautiful components built on Shadcn UI&lt;/p>
+        &lt;GradientButton 
+          colors={['#3b82f6', '#8b5cf6']}
+          onClick={() => console.log('Magic!')}
+        >
+          Get Started
+        &lt;/GradientButton>
+      &lt;/AnimatedCard>
+    &lt;/div>
+  )
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="tab-content" id="prism-tab">
+                <div class="code-snippet">
+                    <pre><code>// Example: Using Prism UI components
+import { GlassCard, HoverButton } from 'prism-ui'
+
+function App() {
+  return (
+    &lt;div className="app">
+      &lt;GlassCard blur={10}>
+        &lt;h2>Prism UI Components&lt;/h2>
+        &lt;p>Elegant glassmorphism effects&lt;/p>
+        &lt;HoverButton 
+          animation="pulse"
+          onClick={() => console.log('Prism!')}
+        >
+          Explore Effects
+        &lt;/HoverButton>
+      &lt;/GlassCard>
+    &lt;/div>
+  )
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="tab-content" id="kibo-tab">
+                <div class="code-snippet">
+                    <pre><code>// Example: Using Kibo UI components
+import { DataTable, FilterBar } from 'kibo-ui'
+
+function App() {
+  return (
+    &lt;div className="app">
+      &lt;h2>Kibo UI Data Table&lt;/h2>
+      &lt;FilterBar 
+        filters={['Name', 'Date', 'Status']}
+        onFilter={(value) => console.log(value)}
+      />
+      &lt;DataTable 
+        columns={['Name', 'Email', 'Status']}
+        data={userData}
+        sortable
+        selectable
+      />
+    &lt;/div>
+  )
+}</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-book"></i> Documentation</a></li>
+                        <li><a href="#"><i class="fas fa-graduation-cap"></i> Tutorials</a></li>
+                        <li><a href="#"><i class="fas fa-blog"></i> Blog</a></li>
+                        <li><a href="#"><i class="fas fa-code"></i> Examples</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Community</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                        <li><a href="#"><i class="fab fa-discord"></i> Discord</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-stack-overflow"></i> Stack Overflow</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale"></i> License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Enhanced React Component Libraries. Built on Shadcn UI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            
+            if (document.body.classList.contains('dark')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        // Tab functionality
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Simple animation for library cards on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate library cards on scroll
+        document.querySelectorAll('.library-card, .feature').forEach(item => {
+            item.style.opacity = 0;
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s, transform 0.5s';
+            observer.observe(item);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
